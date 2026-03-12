@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model weights
+*.h5
+*.hdf5
+*.keras
+saved_models/
+checkpoints/
+
+# Data (too large for git)
+data/
+datasets/
+*.rar
+*.zip
+*.tar.gz
+
+# Results (images are regenerated)
+results/*.png
+results/*.jpg
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+tensorboard_logs/
+
+# Legacy project files
+ComputerVision/
