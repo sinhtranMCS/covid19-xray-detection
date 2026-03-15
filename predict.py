@@ -4,7 +4,7 @@ Predict on a single X-ray image with Grad-CAM visualization.
 
 Usage:
     python predict.py --image path/to/xray.png --model ResNet50
-    python predict.py --image path/to/xray.png --weights checkpoints/ResNet50_best.h5
+    python predict.py --image path/to/xray.png --weights checkpoints/ResNet50_best.keras
 """
 
 import argparse
@@ -32,7 +32,7 @@ def _parse_args():
     parser.add_argument(
         "--weights",
         default=None,
-        help="Path to .h5 weights file (default: checkpoints/<model>_best.h5)",
+        help="Path to weights file (default: checkpoints/<model>_best.keras)",
     )
     parser.add_argument("--save", action="store_true", help="Save output to results/")
     return parser.parse_args()
@@ -47,7 +47,13 @@ def main():
     entry = MODEL_REGISTRY[args.model]
     model_type = entry["model_type"]
 
-    weights_path = args.weights or os.path.join("checkpoints", f"{args.model}_best.h5")
+    if args.weights:
+        weights_path = args.weights
+    else:
+        base = os.path.join("checkpoints", f"{args.model}_best")
+        weights_path = base + ".keras"
+        if not os.path.isfile(weights_path):
+            weights_path = base + ".h5"
     if not os.path.isfile(weights_path):
         raise FileNotFoundError(
             f"Weights not found: {weights_path}\n"

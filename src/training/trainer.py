@@ -89,7 +89,7 @@ def train_and_finetune(
     train_ds = make_dataset(train_paths, train_labels, model_type=model_type, is_train=True)
     val_ds = make_dataset(val_paths, val_labels, model_type=model_type, is_train=False)
 
-    ckpt_path = os.path.join(CHECKPOINT_DIR, f"{model_name}_best.h5")
+    ckpt_path = os.path.join(CHECKPOINT_DIR, f"{model_name}_best.keras")
     callbacks = _get_callbacks(ckpt_path)
     history_list = []
 

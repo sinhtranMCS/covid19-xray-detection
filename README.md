@@ -12,14 +12,26 @@ A comparative study of four CNN architectures — **Baseline CNN**, **ResNet50**
 
 ## Results
 
-| Model | Accuracy | Precision | Recall | F1-Score | AUC |
-|:---|:---:|:---:|:---:|:---:|:---:|
-| Baseline CNN | 90.61% | 91.00% | 92.21% | 91.50% | 0.9846 |
-| EfficientNetB3 | 90.77% | 88.24% | 92.55% | 89.90% | 0.9870 |
-| DenseNet121 | 93.67% | 94.30% | 94.95% | 94.60% | 0.9919 |
-| **ResNet50** | **94.20%** | **94.30%** | **95.29%** | **94.76%** | **0.9921** |
+
+| Model          | Accuracy   | Precision  | Recall     | F1-Score   | AUC        |
+| -------------- | ---------- | ---------- | ---------- | ---------- | ---------- |
+| Baseline CNN   | 90.61%     | 91.00%     | 92.21%     | 91.50%     | 0.9846     |
+| EfficientNetB3 | 90.77%     | 88.24%     | 92.55%     | 89.90%     | 0.9870     |
+| DenseNet121    | 93.67%     | 94.30%     | 94.95%     | 94.60%     | 0.9919     |
+| **ResNet50**   | **94.20%** | **94.30%** | **95.29%** | **94.76%** | **0.9921** |
+
 
 > ResNet50 achieves the best performance across all metrics with a 2-phase fine-tuning strategy.
+
+### Sample prediction (Grad-CAM)
+
+Model attention is visualized with Grad-CAM heatmaps. Below: one X-ray classified as **Viral Pneumonia** — left: original image, right: Grad-CAM overlay (regions the model focused on).
+
+<p align="center">
+  <img src="docs/gradcam_sample.png" alt="Grad-CAM sample" width="800"/>
+</p>
+
+*Generated with `predict.py --image path/to/xray.png --model ResNet50 --save`.*
 
 ## Project Structure
 
@@ -65,11 +77,13 @@ pip install -r requirements.txt
 
 Download and place the datasets (or set environment variables):
 
-| Dataset | Default Path | Env Variable |
-|:---|:---|:---|
-| [COVID-19 Radiography Database](https://www.kaggle.com/datasets/tawsifurrahman/covid19-radiography-database) | `/kaggle/input/covid19-radiography-dataset/...` | `RADIO_DIR` |
-| [COVIDx CXR-2](https://www.kaggle.com/datasets/andyczhao/covidx-cxr2) | `/kaggle/input/covidx-cxr2` | `COVIDX_DIR` |
-| [NIH ChestX-ray8](https://www.kaggle.com/datasets/nih-chest-xrays/data) | `/kaggle/input/data` | `CHEST_DIR` |
+
+| Dataset                                                                                                      | Default Path                                    | Env Variable |
+| ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- | ------------ |
+| [COVID-19 Radiography Database](https://www.kaggle.com/datasets/tawsifurrahman/covid19-radiography-database) | `/kaggle/input/covid19-radiography-dataset/...` | `RADIO_DIR`  |
+| [COVIDx CXR-2](https://www.kaggle.com/datasets/andyczhao/covidx-cxr2)                                        | `/kaggle/input/covidx-cxr2`                     | `COVIDX_DIR` |
+| [NIH ChestX-ray8](https://www.kaggle.com/datasets/nih-chest-xrays/data)                                      | `/kaggle/input/data`                            | `CHEST_DIR`  |
+
 
 ### 3. Train models
 
@@ -110,7 +124,7 @@ Phase 1 (Feature Extraction)       Phase 2 (Fine-tuning)
 │  Backbone: FROZEN       │        │  Backbone: top 40% OPEN │
 │  Head: TRAINABLE        │  ───>  │  Head: TRAINABLE        │
 │  LR: 1e-4               │        │  LR: 1e-5               │
-│  Epochs: 10              │        │  Epochs: 10              │
+│  Epochs: 10             │        │  Epochs: 10             │
 └─────────────────────────┘        └─────────────────────────┘
 ```
 
@@ -145,8 +159,6 @@ This project is for educational and research purposes.
 
 ## Authors
 
-- Tran Truong Sinh (22647621)
-- Luong Doan Anh Khoa (22643301)
-- Nguyen Hong Tuyet Quynh (22686711)
+- Tran Truong Sinh
 
 Industrial University of Ho Chi Minh City — Computer Science — 2025-2026
